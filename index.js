@@ -1,3 +1,5 @@
+const CHOICES = ["Rock", "Paper", "Scissors"];
+
 /**
  * Returns a random integer between 0 and max, not including max.
  */
@@ -6,26 +8,15 @@ function getRandomInt(max) {
 }
 
 function getComputerChoice() {
-    switch (getRandomInt(3)) {
-        case 0:
-            return "Rock";
-        case 1:
-            return "Paper";
-        default:
-            return "Scissor";
-    }
+    return CHOICES[getRandomInt(3)];
 }
 
 function getHumanChoice() {
     let playerChoice = Number(prompt("Enter a choice!\n1: Rock, 2: Paper, 3: Scissors"));
-    switch (playerChoice - 1) {
-        case 0:
-            return "Rock";
-        case 1:
-            return "Paper";
-        default:
-            return "Scissor";
+    if (playerChoice < 1 || playerChoice > 3) {
+        throw Error("Invalid Input: Choose between 1-3")
     }
+    return CHOICES[playerChoice - 1];
 }
 
 function playRound(humanChoice, computerChoice) {
@@ -42,19 +33,18 @@ function playRound(humanChoice, computerChoice) {
     }
 }
 
-function playGame(rounds) {
+function playGame(rounds = 5) {
     if (rounds > 15 || rounds < 1) {
-        console.log("Valid # rounds is between 1-15")
-        return;
+        throw Error("Valid amount of rounds is between 1-15")
     }
 
-    for (let i = 0; i < rounds; i++) {
+    for (let i = rounds - 1; i >= 0; i--) {
         playRound(getHumanChoice(), getComputerChoice());
-        console.log(`Human: ${humanScore} points\nComputer: ${computerScore} points`);
+        console.log(`Human: ${humanScore} points\nComputer: ${computerScore} points\nRounds left: ${i}`);
     }
 }
 
-function printEndResults() {
+function printEndResult() {
     if (humanScore > computerScore) {
         console.log("Human won the match!!!!")
     } else if (humanScore < computerScore) {
@@ -69,4 +59,5 @@ let computerScore = 0;
 
 const nbrOfRounds = Number(prompt("Enter how many rounds to play (1-15):"))
 playGame(nbrOfRounds);
+printEndResult();
 
